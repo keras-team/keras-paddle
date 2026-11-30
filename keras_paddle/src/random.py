@@ -12,7 +12,7 @@ from keras_paddle.src.ops.core import needs_reduced_precision_upcast
 from keras_paddle.src.ops.core import to_paddle_dtype
 
 
-def random_seed_dtype():
+def seed_dtype():
     return "int32"
 
 
