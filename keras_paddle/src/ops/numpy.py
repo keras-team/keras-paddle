@@ -2207,7 +2207,7 @@ def ldexp(x1, x2):
     return result
 
 
-def left_shift(x, y):
+def bitwise_left_shift(x, y):
     x = convert_to_tensor(x)
     y = convert_to_tensor(y)
     target, x, y = _cpu_binary_target(x, y)
@@ -2218,7 +2218,7 @@ def left_shift(x, y):
     return result
 
 
-def right_shift(x, y):
+def bitwise_right_shift(x, y):
     x = convert_to_tensor(x)
     y = convert_to_tensor(y)
     target, x, y = _cpu_binary_target(x, y)
@@ -2227,14 +2227,6 @@ def right_shift(x, y):
     if result_dt != target:
         result = result.cast(to_paddle_dtype(target))
     return result
-
-
-def bitwise_left_shift(x, y):
-    return left_shift(x, y)
-
-
-def bitwise_right_shift(x, y):
-    return right_shift(x, y)
 
 
 def bitwise_invert(x):
